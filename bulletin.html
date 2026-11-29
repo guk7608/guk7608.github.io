@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>주보 · 성광감리교회</title>
+<meta name="description" content="성광감리교회 주일 주보(PDF)와 「쉴만한 물가」 말씀노트 해답. 매 주일 오전 11시에 올라옵니다.">
+<link rel="canonical" href="https://guk7608.github.io/bulletin.html">
+<link rel="icon" type="image/png" href="https://guk7608.github.io/favicon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#a85a3c">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="성광감리교회">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f4ef; --surface:#fffdf9; --ink:#20242c; --ink-soft:#565b66;
+    --line:#e1dccf; --gold:#c99a3c; --gold-ink:#5a4213; --brick:#a85a3c;
+    --shadow: 0 18px 40px -22px rgba(32,36,44,0.35);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#14161c; --surface:#1b1e26; --ink:#eae7de; --ink-soft:#a9a79e;
+      --line:#31353f; --gold:#e3b357; --gold-ink:#241a08; --brick:#d98a68;
+      --shadow: 0 18px 40px -20px rgba(0,0,0,0.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#14161c; --surface:#1b1e26; --ink:#eae7de; --ink-soft:#a9a79e;
+    --line:#31353f; --gold:#e3b357; --gold-ink:#241a08; --brick:#d98a68;
+    --shadow: 0 18px 40px -20px rgba(0,0,0,0.6);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans KR", -apple-system, sans-serif; line-height:1.75;
+    -webkit-font-smoothing:antialiased; word-break:keep-all; overflow-wrap:break-word;
+  }
+  h1,h2,.serif{font-family:"Noto Serif KR", serif; text-wrap:balance; letter-spacing:-0.01em;}
+  a{color:inherit;}
+  .wrap{max-width:720px; margin:0 auto; padding:0 24px;}
+
+  header.site{
+    position:sticky; top:0; z-index:20;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+  }
+  .navbar{display:flex; align-items:center; justify-content:space-between; padding:16px 24px; max-width:720px; margin:0 auto;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:"Noto Serif KR",serif; font-weight:700; font-size:1.1rem; text-decoration:none;}
+  .brand img{width:22px; height:22px; flex:none;}
+  .home-link{font-size:0.88rem; font-weight:600; color:var(--ink-soft); text-decoration:none;}
+  .home-link:hover{color:var(--brick);}
+
+  main{padding:48px 0 80px;}
+  .page-head{margin-bottom:32px;}
+  .page-head .kicker{font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--brick); font-weight:700; margin:0 0 10px;}
+  .page-head h1{font-size:clamp(1.6rem,4vw,2.1rem); margin:0 0 10px; font-weight:700;}
+  .page-head p{color:var(--ink-soft); margin:0; max-width:60ch;}
+
+  .list{display:flex; flex-direction:column; gap:18px;}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); padding:22px 24px;}
+  .card.latest{border-color:var(--brick);}
+  .card-top{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 12px;}
+  .card h2{font-size:1.2rem; margin:0; font-weight:700;}
+  .tag{font-size:0.78rem; font-weight:700; color:var(--brick); border:1px solid var(--brick); border-radius:999px; padding:1px 10px;}
+  .meta{color:var(--ink-soft); font-size:0.9rem; margin:6px 0 0;}
+  .actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;}
+  .btn{display:inline-flex; align-items:center; gap:6px; text-decoration:none; font-weight:700; font-size:0.92rem;
+       border-radius:8px; padding:9px 16px; border:1px solid var(--brick); color:var(--brick); background:transparent;}
+  .btn.primary{background:var(--brick); color:#fff;}
+  .btn:hover{opacity:.88;}
+  details{margin-top:16px; border-top:1px solid var(--line); padding-top:12px;}
+  summary{cursor:pointer; font-weight:700; color:var(--ink); list-style:none; display:flex; align-items:center; gap:8px;}
+  summary::-webkit-details-marker{display:none;}
+  summary::before{content:"▸"; color:var(--brick); transition:transform .15s ease;}
+  details[open] summary::before{transform:rotate(90deg);}
+  ol.notes{margin:12px 0 0; padding:0; list-style:none; counter-reset:n;}
+  ol.notes li{counter-increment:n; padding:12px 0; border-bottom:1px dashed var(--line);}
+  ol.notes li:last-child{border-bottom:0;}
+  .q{font-weight:500;}
+  .q::before{content:counter(n) ". "; font-weight:700; color:var(--brick);}
+  .a{margin:6px 0 0; padding:8px 12px; background:color-mix(in srgb, var(--gold) 12%, transparent); border-radius:6px; font-size:0.95rem;}
+  .a b{color:var(--gold-ink);}
+  :root[data-theme="dark"] .a b{color:var(--gold);}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .a b{color:var(--gold);} }
+  .empty{color:var(--ink-soft); text-align:center; padding:40px 0;}
+
+  footer{border-top:1px solid var(--line); padding:28px 0 40px; color:var(--ink-soft); font-size:0.85rem; text-align:center;}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="navbar">
+    <a class="brand" href="index.html">
+      <img src="kmc-logo.gif" alt="기독교대한감리회">
+      성광감리교회
+    </a>
+    <a class="home-link" href="index.html">← 홈으로</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <p class="kicker">Bulletin</p>
+      <h1>주보</h1>
+      <p>주일 주보를 PDF로 보실 수 있습니다. 「쉴만한 물가」 말씀노트 해답도 함께 실었습니다. 새 주보는 매 주일 오전 11시에 올라옵니다.</p>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> 성광감리교회 · 강원특별자치도 삼척시 도계읍 도계우회로2길 48</div>
+</footer>
+
+<script src="bulletin-data.js"></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  (function(){
+    var list = document.getElementById('list');
+    var items = (typeof bulletins !== 'undefined' ? bulletins : []).filter(function(b){
+      // 주일 오전 11시(한국 시간) 전에는 보이지 않는다.
+      return new Date() >= new Date(b.date + 'T11:00:00+09:00');
+    });
+    if (!items.length) { list.innerHTML = '<p class="empty">아직 올라온 주보가 없습니다.</p>'; return; }
+    function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    function label(d){ var p = d.split('-'); return p[0] + '년 ' + (+p[1]) + '월 ' + (+p[2]) + '일'; }
+    function answer(a){
+      // "흑암 — 설명" 꼴이면 앞의 낱말을 굵게
+      var i = a.indexOf(' — ');
+      return i > 0 && i < 20 ? '<b>' + esc(a.slice(0, i)) + '</b>' + esc(a.slice(i)) : esc(a);
+    }
+    list.innerHTML = items.map(function(b, k){
+      var notes = (b.notes || []).map(function(n){
+        return '<li><div class="q">' + esc(n.q) + '</div><div class="a">' + answer(n.a) + '</div></li>';
+      }).join('');
+      return '<article class="card' + (k === 0 ? ' latest' : '') + '">'
+        + '<div class="card-top"><h2>' + label(b.date) + ' 주보</h2>'
+        + (b.season ? '<span class="tag">' + esc(b.season) + '</span>' : '') + '</div>'
+        + '<p class="meta">' + [b.issue, b.sermon ? '설교 「' + b.sermon + '」' : ''].filter(Boolean).map(esc).join(' · ') + '</p>'
+        + '<div class="actions"><a class="btn primary" href="' + esc(b.pdf) + '" target="_blank" rel="noopener">주보 보기 (PDF)</a>'
+        + '<a class="btn" href="' + esc(b.pdf) + '" download="성광감리교회 주보 ' + esc(b.date) + '.pdf">내려받기</a></div>'
+        + (notes ? '<details' + (k === 0 ? ' open' : '') + '><summary>쉴만한 물가 · 말씀노트 해답</summary><ol class="notes">' + notes + '</ol></details>' : '')
+        + '</article>';
+    }).join('');
+  })();
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('service-worker.js').catch(function(){});
+    });
+  }
+</script>
+</body>
+</html>

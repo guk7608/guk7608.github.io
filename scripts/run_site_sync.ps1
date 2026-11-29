@@ -18,7 +18,7 @@ Set-Location $repoDir
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $OutputEncoding = [System.Text.Encoding]::UTF8
 
-foreach ($script in @("sync-verses.js", "sync-sunday-word.js", "sync-album.js")) {
+foreach ($script in @("sync-verses.js", "sync-sunday-word.js", "sync-album.js", "sync-bulletin.js")) {
     "---- $script 시작 $(Get-Date -Format o) ----" | Out-File -Append -Encoding UTF8 $logFile
     & node "scripts\$script" *>> $logFile
     "---- $script 종료 (exit $LASTEXITCODE) ----" | Out-File -Append -Encoding UTF8 $logFile

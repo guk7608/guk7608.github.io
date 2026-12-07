@@ -7,6 +7,11 @@ const path = require('path');
 const { execFileSync } = require('child_process');
 
 const SERMON_DIR = 'N:\\개인\\0.클로드 에이전트\\설교집\\새벽설교';
+// 2026-12-08: 특별새벽기도회 기간에는 새벽설교 대신 특새 설교를 「오늘의 말씀」에 올린다(같은 날짜면 특새가 우선).
+// 파일 이름: "YYYY-MM-DD, 특새 N일 제목.md". 본문 전체는 md 끝 "## 홈페이지 본문" 섹션(docx에는 안 들어감)에서,
+// 묵상문은 설교 본문(첫 인용 블록 뒤 ~ "## 함께 기도합니다" 앞)과 기도 제목에서 가져온다.
+const TUKSE_DIR = path.join(path.dirname(SERMON_DIR), '특별새벽기도회');
+const TUKSE_FILENAME_RE = /^(\d{4}-\d{2}-\d{2}), 특새 (\d+)일 (.+)\.md$/;
 const PROJECT_DIR = path.join(__dirname, '..');
 const DATA_JS = path.join(PROJECT_DIR, 'verses-data.js');
 
@@ -114,6 +119,60 @@ function parseSermon(filePath, fileName) {
   };
 }
 
+function parseTukse(filePath, fileName) {
+  const m = TUKSE_FILENAME_RE.exec(fileName);
+  if (!m) return null;
+  const [, date, day, title] = m;
+  const text = fs.readFileSync(filePath, 'utf8').replace(/\r\n/g, '\n');
+
+  const refMatch = /\*\*본문\*\*\s*(\S+)\s+(\d+):(\d+)/.exec(text);
+  const homeIdx = text.indexOf('## 홈페이지 본문');
+  if (!refMatch || homeIdx < 0) {
+    log(`경고: ${fileName} 에 "**본문**" 줄이나 "## 홈페이지 본문" 섹션이 없음 — 건너뜀`);
+    return null;
+  }
+  const [, book, chapter, startVerse] = refMatch;
+  const verseList = parseVerseList(text.slice(homeIdx), chapter);
+  if (verseList.length === 0) {
+    log(`경고: ${fileName} 의 "## 홈페이지 본문"에서 절을 찾지 못함 — 건너뜀`);
+    return null;
+  }
+
+  // 첫 인용 블록(> 절번호 …)의 절을 대표 구절로 쓴다.
+  const lines = text.split('\n');
+  const firstQuote = lines.findIndex(l => /^>\s*\d+\s/.test(l));
+  const keyNum = firstQuote >= 0 ? /^>\s*(\d+)/.exec(lines[firstQuote])[1] : verseList[0].verse;
+  const chosen = verseList.find(v => v.verse === keyNum) || verseList[0];
+
+  // 설교 본문: 인용 블록이 끝난 뒤부터 "## 함께 기도합니다" 앞까지
+  let i = firstQuote >= 0 ? firstQuote : 0;
+  while (i < lines.length && (lines[i].startsWith('>') || lines[i].trim() === '' || i === firstQuote)) i++;
+  const prayIdx = lines.findIndex(l => /^## 함께 기도합니다/.test(l));
+  const bodyEnd = prayIdx > i ? prayIdx : lines.findIndex((l, k) => k > i && /^(---|## )/.test(l));
+  const body = lines.slice(i, bodyEnd > 0 ? bodyEnd : undefined).join('\n').trim();
+  let prayers = '';
+  if (prayIdx >= 0) {
+    const pl = [];
+    for (let k = prayIdx + 1; k < lines.length && !/^(---|## )/.test(lines[k]); k++) {
+      const pm = /^-\s+(.+)$/.exec(lines[k]);
+      if (pm) pl.push('• ' + pm[1].trim());
+    }
+    if (pl.length) prayers = '\n\n함께 기도합니다\n' + pl.join('\n');
+  }
+
+  const fullPassage = verseList.map(v => `${toSuperscript(v.verse)} ${v.text}`).join(' ');
+  const last = verseList[verseList.length - 1];
+  return {
+    date,
+    series: `송년 특별새벽기도회 ${day}일 · ${title}`,
+    verse: chosen.text,
+    ref: `${book} ${chapter}:${chosen.verse}`,
+    reflection: body + prayers,
+    fullPassage,
+    fullRef: verseList.length > 1 ? `${book} ${chapter}:${startVerse}-${last.verse}` : `${book} ${chapter}:${chosen.verse}`
+  };
+}
+
 function jsStringLiteral(s) {
   return '"' + String(s)
     .replace(/\\/g, '\\\\')
@@ -143,6 +202,15 @@ function main() {
   for (const f of files) {
     const parsed = parseSermon(path.join(SERMON_DIR, f), f);
     if (parsed) entries.push(parsed);
+  }
+  if (fs.existsSync(TUKSE_DIR)) {
+    for (const f of fs.readdirSync(TUKSE_DIR).filter(f => TUKSE_FILENAME_RE.test(f))) {
+      const parsed = parseTukse(path.join(TUKSE_DIR, f), f);
+      if (!parsed) continue;
+      const dup = entries.findIndex(e => e.date === parsed.date);
+      if (dup >= 0) entries.splice(dup, 1);
+      entries.push(parsed);
+    }
   }
   entries.sort((a, b) => a.date.localeCompare(b.date));
 

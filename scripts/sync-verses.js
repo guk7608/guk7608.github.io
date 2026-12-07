@@ -149,7 +149,8 @@ function parseTukse(filePath, fileName) {
   while (i < lines.length && (lines[i].startsWith('>') || lines[i].trim() === '' || i === firstQuote)) i++;
   const prayIdx = lines.findIndex(l => /^## 함께 기도합니다/.test(l));
   const bodyEnd = prayIdx > i ? prayIdx : lines.findIndex((l, k) => k > i && /^(---|## )/.test(l));
-  const body = lines.slice(i, bodyEnd > 0 ? bodyEnd : undefined).join('\n').trim();
+  // 2쪽판(2026-12-08)부터 설교 중간에 "## 소제목"이 있다 — 묵상문에는 "##" 표시 없이 소제목 글만 남긴다.
+  const body = lines.slice(i, bodyEnd > 0 ? bodyEnd : undefined).join('\n').replace(/^##\s+/gm, '').trim();
   let prayers = '';
   if (prayIdx >= 0) {
     const pl = [];

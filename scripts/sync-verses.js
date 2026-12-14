@@ -122,8 +122,11 @@ function parseSermon(filePath, fileName) {
 function parseTukse(filePath, fileName) {
   const m = TUKSE_FILENAME_RE.exec(fileName);
   if (!m) return null;
-  const [, date, day, title] = m;
+  const [, date, day, fileTitle] = m;
   const text = fs.readFileSync(filePath, 'utf8').replace(/\r\n/g, '\n');
+  // 제목은 md 첫 "# " 줄을 우선한다(2026-12-15: 2일 설교 제목이 바뀌어도 파일 이름은 그대로 둠).
+  const h1 = /^#\s+(.+)$/m.exec(text);
+  const title = h1 ? h1[1].trim() : fileTitle;
 
   const refMatch = /\*\*본문\*\*\s*(\S+)\s+(\d+):(\d+)/.exec(text);
   const homeIdx = text.indexOf('## 홈페이지 본문');
@@ -141,16 +144,20 @@ function parseTukse(filePath, fileName) {
   // 첫 인용 블록(> 절번호 …)의 절을 대표 구절로 쓴다.
   const lines = text.split('\n');
   const firstQuote = lines.findIndex(l => /^>\s*\d+\s/.test(l));
-  const keyNum = firstQuote >= 0 ? /^>\s*(\d+)/.exec(lines[firstQuote])[1] : verseList[0].verse;
+  // 2026-12-15 새 형식: 인용 블록에 본문 전체가 들어가므로 "## 홈페이지 본문" 안의 "대표 구절: N" 줄이 있으면 그것을 쓴다.
+  const keyMark = /^대표 구절:\s*(\d+)/m.exec(text.slice(homeIdx));
+  const keyNum = keyMark ? keyMark[1] : (firstQuote >= 0 ? /^>\s*(\d+)/.exec(lines[firstQuote])[1] : verseList[0].verse);
   const chosen = verseList.find(v => v.verse === keyNum) || verseList[0];
 
-  // 설교 본문: 인용 블록이 끝난 뒤부터 "## 함께 기도합니다" 앞까지
+  // 설교 본문: 인용 블록이 끝난 뒤부터 "## 함께 기도합니다"·"## 추천 찬송"·"---" 가운데 먼저 나오는 것 앞까지
+  // (2026-12-15 새 형식은 들어가며·번호 소제목·맺으며·묵상·나눔 질문까지 묵상문에 들어간다)
   let i = firstQuote >= 0 ? firstQuote : 0;
   while (i < lines.length && (lines[i].startsWith('>') || lines[i].trim() === '' || i === firstQuote)) i++;
   const prayIdx = lines.findIndex(l => /^## 함께 기도합니다/.test(l));
-  const bodyEnd = prayIdx > i ? prayIdx : lines.findIndex((l, k) => k > i && /^(---|## )/.test(l));
+  const bodyEnd = lines.findIndex((l, k) => k > i && /^(---\s*$|## 함께 기도합니다|## 추천 찬송|## 검증 상태)/.test(l));
   // 2쪽판(2026-12-08)부터 설교 중간에 "## 소제목"이 있다 — 묵상문에는 "##" 표시 없이 소제목 글만 남긴다.
-  const body = lines.slice(i, bodyEnd > 0 ? bodyEnd : undefined).join('\n').replace(/^##\s+/gm, '').trim();
+  const body = lines.slice(i, bodyEnd > 0 ? bodyEnd : undefined).join('\n')
+    .replace(/^##\s+/gm, '').replace(/^-\s+/gm, '• ').replace(/\*\*/g, '').trim();
   let prayers = '';
   if (prayIdx >= 0) {
     const pl = [];

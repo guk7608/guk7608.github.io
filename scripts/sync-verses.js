@@ -10,6 +10,7 @@ const SERMON_DIR = 'N:\\개인\\0.클로드 에이전트\\설교집\\새벽설�
 // 2026-12-08: 특별새벽기도회 기간에는 새벽설교 대신 특새 설교를 「오늘의 말씀」에 올린다(같은 날짜면 특새가 우선).
 // 파일 이름: "YYYY-MM-DD, 특새 N일 제목.md". 본문 전체는 md 끝 "## 홈페이지 본문" 섹션(docx에는 안 들어감)에서,
 // 묵상문은 설교 본문(첫 인용 블록 뒤 ~ "## 함께 기도합니다" 앞)과 기도 제목에서 가져온다.
+// 단, md에 "## 홈페이지 요약" 섹션이 있으면 그 요약만 묵상문으로 쓴다.
 const TUKSE_DIR = path.join(path.dirname(SERMON_DIR), '특별새벽기도회');
 const TUKSE_FILENAME_RE = /^(\d{4}-\d{2}-\d{2}), 특새 (\d+)일 (.+)\.md$/;
 const PROJECT_DIR = path.join(__dirname, '..');
@@ -119,6 +120,17 @@ function parseSermon(filePath, fileName) {
   };
 }
 
+// "## 홈페이지 요약" 섹션의 글을 묵상문 형식으로 돌려준다. 섹션이 없으면 null, 비어 있으면 ''.
+function extractHomeSummary(lines) {
+  const start = lines.findIndex(l => /^##\s+홈페이지 요약\s*$/.test(l));
+  if (start < 0) return null;
+  let end = lines.findIndex((l, k) => k > start && /^(##\s|---\s*$)/.test(l));
+  if (end < 0) end = lines.length;
+  return lines.slice(start + 1, end).join('\n')
+    .replace(/^#{3,}\s+/gm, '').replace(/^-\s+/gm, '• ').replace(/\*\*/g, '')
+    .replace(/\n{3,}/g, '\n\n').trim();
+}
+
 function parseTukse(filePath, fileName) {
   const m = TUKSE_FILENAME_RE.exec(fileName);
   if (!m) return null;
@@ -168,6 +180,11 @@ function parseTukse(filePath, fileName) {
     if (pl.length) prayers = '\n\n함께 기도합니다\n' + pl.join('\n');
   }
 
+  // 2026-12-15: md에 "## 홈페이지 요약" 섹션이 있으면 설교 전문 대신 그 요약을 묵상문으로 쓴다(기도 제목도 붙이지 않음).
+  // 섹션은 다음 "## " 제목이나 "---" 줄 앞에서 끝난다. 요약 안의 소제목은 "### "로 쓰면 되고, 묵상문에는 글만 남는다.
+  const summary = extractHomeSummary(lines);
+  if (summary === '') log(`경고: ${fileName} 의 "## 홈페이지 요약" 섹션이 비어 있어 설교 전문을 씀`);
+
   const fullPassage = verseList.map(v => `${toSuperscript(v.verse)} ${v.text}`).join(' ');
   const last = verseList[verseList.length - 1];
   return {
@@ -175,7 +192,7 @@ function parseTukse(filePath, fileName) {
     series: `송년 특별새벽기도회 ${day}일 · ${title}`,
     verse: chosen.text,
     ref: `${book} ${chapter}:${chosen.verse}`,
-    reflection: body + prayers,
+    reflection: summary || (body + prayers),
     fullPassage,
     fullRef: verseList.length > 1 ? `${book} ${chapter}:${startVerse}-${last.verse}` : `${book} ${chapter}:${chosen.verse}`
   };

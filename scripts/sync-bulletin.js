@@ -1,5 +1,6 @@
 // 주보 게시판(bulletin.html) 동기화 — 매 주일 오전 11시(한국 시간)가 지난 주보만 게시한다.
 //  - 주보 원본: N:\개인\0.주보\YYYY년\YYYY-MM-DD.hwpx (PDF가 없거나 hwpx보다 오래되었으면 한글로 PDF를 새로 만든다)
+//  - 디자인 주보: N:\개인\0.클로드 에이전트\주보\YYYY-MM-DD, 디자인 주보.pdf 가 hwpx보다 새로우면 이것을 올린다. 오래되었으면 한글 주보 PDF를 올린다.
 //  - 말씀노트 해답: N:\개인\0.클로드 에이전트\주보\YYYY-MM-DD, 말씀노트 해답.md
 //  - 결과: bulletins/YYYY-MM-DD.pdf, bulletin-data.js → 변경이 있으면 커밋 후 GitHub에 push
 // 한 번 게시한 PDF는 원본 PDF가 지워져도(수요일 밤 자동 삭제) 저장소에 그대로 남는다.
@@ -16,6 +17,7 @@ const PROJECT_DIR = path.join(__dirname, '..');
 const OUT_DIR = path.join(PROJECT_DIR, 'bulletins');
 const DATA_JS = path.join(PROJECT_DIR, 'bulletin-data.js');
 const FIRST_DATE = '2026-11-29'; // 게시판을 연 날(이전 주보는 올리지 않음)
+const DESIGN_FROM = '2026-12-27'; // 이 날짜부터 디자인 주보 PDF를 먼저 쓴다(2026-12-27 목사님 지시)
 const PUBLISH_HOUR = 11;
 
 const argNow = process.argv.indexOf('--now');
@@ -71,8 +73,17 @@ function main() {
       const pdf = path.join(BULLETIN_ROOT, y, `${date}.pdf`);
       const out = path.join(OUT_DIR, `${date}.pdf`);
       const hwpxTime = fs.statSync(hwpx).mtimeMs;
+      const design = path.join(ANSWER_DIR, `${date}, 디자인 주보.pdf`);
+      const hasDesign = date >= DESIGN_FROM && fs.existsSync(design);
+      const useDesign = hasDesign && fs.statSync(design).mtimeMs >= hwpxTime;
+      if (hasDesign && !useDesign) log(`경고: ${date} 디자인 주보가 한글 주보보다 오래됨 — 한글 주보 PDF를 씀`);
+      if (useDesign) {
+        if (!fs.existsSync(out) || !fs.readFileSync(out).equals(fs.readFileSync(design))) {
+          log(`${date} 디자인 주보 PDF를 씀`);
+          if (!DRY) fs.copyFileSync(design, out);
+        }
       // 저장소 PDF가 hwpx보다 새로우면 그대로 둔다.
-      if (!fs.existsSync(out) || fs.statSync(out).mtimeMs < hwpxTime) {
+      } else if (!fs.existsSync(out) || fs.statSync(out).mtimeMs < hwpxTime) {
         if (!fs.existsSync(pdf) || fs.statSync(pdf).mtimeMs < hwpxTime) {
           log(`${date} PDF를 한글로 새로 만듦`);
           try {

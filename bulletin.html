@@ -126,7 +126,8 @@
     var list = document.getElementById('list');
     var items = (typeof bulletins !== 'undefined' ? bulletins : []).filter(function(b){
       // 주일 오전 11시(한국 시간) 전에는 보이지 않는다.
-      return new Date() >= new Date(b.date + 'T11:00:00+09:00');
+      // 2026-12-27 주보는 목사님 요청으로 11시 전에 공개
+      return b.date === '2026-12-27' || new Date() >= new Date(b.date + 'T11:00:00+09:00');
     });
     if (!items.length) { list.innerHTML = '<p class="empty">아직 올라온 주보가 없습니다.</p>'; return; }
     function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }

@@ -91,9 +91,26 @@ section{padding:82px 0;scroll-margin-top:16px}
 .week-ref{margin-bottom:0}
 
 #about{background:var(--surface-2)}
+/* 담임목사 인사 */
+.greeting{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:40px;margin-bottom:72px}
+.greeting-photo{margin:0;text-align:center}
+.greeting-photo img{display:block;width:100%;height:auto;border-radius:90px 12px 12px 12px;border:1px solid var(--line);background:#fff}
+.greeting-photo figcaption{margin-top:14px;font-family:"Noto Serif KR",serif;font-size:19px;font-weight:600}
+.greeting-photo span{font-family:"Noto Sans KR",sans-serif;font-size:13px;font-weight:400;color:var(--ink-soft)}
+.greeting-text{min-width:0}
+.greeting-text p:not(.kicker){font-size:15px;line-height:1.95;margin-bottom:14px;max-width:62ch}
+.greeting-text p.greeting-title{font-family:"Noto Serif KR",serif;font-size:21px;font-weight:600;color:var(--brick);margin:8px 0 18px}
+.greeting blockquote{margin:20px 0;padding:18px 22px;background:var(--pastel-card);border-radius:10px;font-family:"Noto Serif KR",serif;font-size:17px;line-height:1.85;max-width:62ch}
+.greeting cite{display:block;font-style:normal;font-size:13px;color:var(--brick);margin-top:6px}
+.greeting-text p.greeting-sign{margin:24px 0 0}
+.greeting-sign strong{font-family:"Noto Serif KR",serif;font-size:20px;margin-left:4px}
+@media(max-width:900px){.greeting{grid-template-columns:1fr;gap:26px;padding:28px 22px;margin-bottom:52px}.greeting-photo{max-width:220px;margin:0 auto}.greeting-photo img{border-radius:60px 12px 12px 12px}}
 .about-intro{max-width:1200px;margin-bottom:38px}
 .about-intro>p:not(.kicker){max-width:64ch;color:var(--ink-soft);font-size:14px}
 .about-intro .motto{font-family:"Noto Serif KR",serif;font-size:22px!important;color:var(--ink)!important;margin:20px 0 12px}
+.motto span{display:block}
+.motto-label,.motto-ref{font-family:"Noto Sans KR",sans-serif;font-size:14px;font-weight:500;color:var(--brick)}
+.motto-text{font-size:min(22px,4.7vw);font-weight:600;line-height:1.6;margin:4px 0;white-space:nowrap}
 .pillar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
 .pillar-card{padding:26px 0;border-top:1px solid #b9c9bb}
 .pillar-num{font-size:12px;color:var(--brick);letter-spacing:.08em}

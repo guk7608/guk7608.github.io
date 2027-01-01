@@ -30,6 +30,14 @@ header.site{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--
 .menu-toggle svg{width:24px;height:24px;display:block}
 
 section{padding:82px 0;scroll-margin-top:16px}
+/* 올해의 표어 띠 */
+.year-motto{padding:22px 0;background:var(--primary);color:#fff;text-align:center}
+.year-motto p{margin:0}
+.year-label{font-size:13px;color:#e9d9ae;font-weight:500}
+.year-text{display:flex;flex-wrap:wrap;justify-content:center;font-family:"Noto Serif KR",serif;font-size:clamp(20px,2.6vw,30px);font-weight:600;line-height:1.5;letter-spacing:-.03em}
+.year-text span+span:before{content:"·";margin:0 .45em;color:#e9d9ae}
+.year-ref{font-size:13px;color:#dfe8e1}
+@media(max-width:480px){.year-text{flex-direction:column}.year-text span+span:before{content:none}}
 .hero{padding:0;background:var(--surface-2);overflow:hidden}
 .hero-inner{max-width:1320px;margin:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:58px;padding:68px 36px 72px}
 .eyebrow,.kicker{font-size:11px;font-weight:700;color:var(--brick);letter-spacing:.16em;text-transform:uppercase}

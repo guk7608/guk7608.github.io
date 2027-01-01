@@ -94,7 +94,7 @@ section{padding:82px 0;scroll-margin-top:16px}
 /* 담임목사 인사 */
 .greeting{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:40px;margin-bottom:72px}
 .greeting-photo{margin:0;text-align:center}
-.greeting-photo img{display:block;width:100%;height:auto;border-radius:90px 12px 12px 12px;background:#f5f2ec}
+.greeting-photo img{display:block;width:100%;height:auto;border-radius:90px 12px 12px 12px;border:1px solid var(--line);background:#fff}
 .greeting-photo figcaption{margin-top:14px;font-family:"Noto Serif KR",serif;font-size:19px;font-weight:600}
 .greeting-photo span{font-family:"Noto Sans KR",sans-serif;font-size:13px;font-weight:400;color:var(--ink-soft)}
 .greeting-text{min-width:0}

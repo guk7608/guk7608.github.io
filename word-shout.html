@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>말씀 선포 · 성광감리교회</title>
-<meta name="description" content="성광감리교회 말씀 선포 — 성경암송구절을 하루 한 구절씩 순서대로 암송합니다.">
+<meta name="description" content="성광감리교회 말씀 선포 — 하루 세 말씀을 소리 내어 읽고 믿음으로 선포합니다.">
 <link rel="canonical" href="https://guk7608.github.io/word-shout.html">
 <link rel="icon" type="image/png" href="https://guk7608.github.io/favicon.png">
 <link rel="manifest" href="manifest.json">
@@ -61,24 +61,18 @@
   .page-head h1{font-size:clamp(1.6rem,4vw,2.1rem); margin:0 0 10px; font-weight:700;}
   .page-head p{color:var(--ink-soft); margin:0; max-width:60ch;}
 
-  .shout-card{
-    background:var(--surface); border:1px solid var(--line); border-radius:16px;
-    box-shadow:var(--shadow); padding:48px 36px; text-align:center;
-  }
-  .shout-date{font-size:0.85rem; font-weight:700; color:var(--brick); letter-spacing:.04em; margin-bottom:22px;}
-  .shout-tag{
-    display:inline-block; padding:5px 14px; border-radius:14px; font-size:0.78rem;
-    font-weight:700; letter-spacing:0.04em; background:var(--gold); color:var(--gold-ink); margin-bottom:18px;
-  }
-  .shout-text{
-    font-family:"Noto Serif KR", serif; font-weight:600; letter-spacing:-0.01em;
-    font-size:clamp(1.35rem, 3.4vw, 1.9rem); line-height:1.75; margin:0 0 18px;
-  }
-  .shout-text .line + .line{margin-top:6px;}
-  .shout-ref{color:var(--ink-soft); font-size:0.95rem; font-weight:700;}
-  .shout-topic{color:var(--ink-soft); font-size:0.82rem; margin-top:4px;}
-
-  .shout-progress{text-align:center; margin-top:18px; color:var(--ink-soft); font-size:0.82rem;}
+  .day-head{text-align:center; margin-bottom:22px;}
+  .day-date{font-family:"Noto Serif KR",serif; font-size:1.3rem; font-weight:700; margin:0;}
+  .day-theme{color:var(--brick); font-weight:700; font-size:0.92rem; margin:4px 0 0;}
+  .word{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:26px 24px 20px; margin-bottom:14px;}
+  .word-text{font-family:"Noto Serif KR",serif; font-weight:600; font-size:clamp(1.15rem,3vw,1.4rem); line-height:1.8; margin:0 0 12px;}
+  .word-foot{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 14px;}
+  .word-foot b{color:var(--brick);}
+  .word-foot a{font-size:0.88rem; color:var(--ink-soft); min-height:40px; display:inline-flex; align-items:center;}
+  .declare{background:#98502f; color:#fff; border-radius:14px; box-shadow:var(--shadow); padding:32px 24px; margin:22px 0 14px; text-align:center;}
+  .declare small{font-size:0.9rem; color:#f8e3bd; font-weight:700;}
+  .declare p{font-family:"Noto Serif KR",serif; font-weight:700; font-size:clamp(1.4rem,4.4vw,1.95rem); line-height:1.6; margin:8px 0 0; text-wrap:balance;}
+  .note{text-align:center; color:var(--ink-soft); font-size:0.9rem; margin:0;}
   .shout-empty{padding:32px 20px; text-align:center; color:var(--ink-soft); border:1px dashed var(--line); border-radius:8px; font-size:0.95rem;}
 
   footer{border-top:1px solid var(--line); padding:28px 0 40px; color:var(--ink-soft); font-size:0.85rem; text-align:center;}
@@ -99,9 +93,9 @@
 <main>
   <div class="wrap">
     <div class="page-head">
-      <p class="kicker">Proclaiming the Word · 한 구절 매일암송</p>
+      <p class="kicker">Proclaiming the Word · 하루 세 말씀</p>
       <h1>말씀 선포</h1>
-      <p>성경암송구절을 구약과 신약 순서대로 매일 한 구절씩 소리 내어 외워봅시다.</p>
+      <p>오늘의 세 말씀을 차례로 소리 내어 읽고, 선포문을 세 번 힘 있게 외칩니다.</p>
     </div>
 
     <div id="shout-host"></div>
@@ -112,50 +106,59 @@
   <div class="wrap">© <span id="year"></span> 성광감리교회 · 강원특별자치도 삼척시 도계읍 도계우회로2길 48</div>
 </footer>
 
-<script src="word-shout-data.js"></script>
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  var ALL_VERSES = (window.OT_VERSES || []).concat(window.NT_VERSES || []);
-  var host = document.getElementById('shout-host');
-
-  if (ALL_VERSES.length === 0) {
-    host.innerHTML = '<p class="shout-empty">아직 준비된 암송구절이 없습니다.</p>';
-  } else {
-    // 매일 새벽 5시를 기준으로 그 날의 구절로 갱신(성경통독과 동일한 방식).
-    // 2026-01-01을 0번째 날로 삼아, 구약 326개+신약 270개=총 596개 구절을 순서대로
-    // 하루 한 구절씩 돌며, 다 돌면(약 1년 7개월) 처음부터 다시 순환한다.
-    var EPOCH = new Date(2026, 0, 1);
-    var now = new Date();
-    if (now.getHours() < 5) now.setDate(now.getDate() - 1);
-    now.setHours(0, 0, 0, 0);
-    var epochMidnight = new Date(EPOCH.getFullYear(), EPOCH.getMonth(), EPOCH.getDate());
-    var daysSinceEpoch = Math.floor((now - epochMidnight) / 86400000);
-    var idx = ((daysSinceEpoch % ALL_VERSES.length) + ALL_VERSES.length) % ALL_VERSES.length;
-    var v = ALL_VERSES[idx];
-
-    var dateStr = new Date().toLocaleDateString('ko-KR', { year:'numeric', month:'long', day:'numeric', weekday:'long' });
-
-    var card = document.createElement('div');
-    card.className = 'shout-card';
-
-    var textHtml = v.text.split(' / ').map(function (part) {
-      return '<span class="line">' + part.trim() + '</span>';
-    }).join('<br>');
-
-    card.innerHTML =
-      '<div class="shout-date">' + dateStr + '</div>' +
-      '<span class="shout-tag">' + v.book + '</span>' +
-      '<p class="shout-text">“' + textHtml + '”</p>' +
-      '<div class="shout-ref">' + v.ref + '</div>' +
-      '<div class="shout-topic">' + v.topic + '</div>';
-    host.appendChild(card);
-
-    var progress = document.createElement('p');
-    progress.className = 'shout-progress';
-    progress.textContent = '전체 ' + ALL_VERSES.length + '구절 중 ' + (idx + 1) + '번째';
-    host.appendChild(progress);
-  }
+  // declarations/2027 365일 말씀선포.md 원고의 그날 말씀을 보여준다(한국 시간 자정에 바뀐다).
+  // 데이터는 word-declare/월.json. 본문은 저작권 문제가 없는 개역한글이고, 개역개정은 대한성서공회로 연결한다.
+  (function () {
+    var host = document.getElementById('shout-host'), shown = '';
+    function el(tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text) e.textContent = text;
+      return e;
+    }
+    function today() {
+      var p = {};
+      new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' })
+        .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+      return p;
+    }
+    function show() {
+      var t = today(), key = t.year + t.month + t.day;
+      if (key === shown) return;
+      fetch('word-declare/' + t.month + '.json').then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      }).then(function (m) {
+        var d = m.days[t.day] || m.days['28'];   // 윤년 2월 29일은 28일 말씀
+        var head = el('div', 'day-head');
+        head.append(
+          el('p', 'day-date', new Date().toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' })),
+          el('p', 'day-theme', Number(t.month) + '월의 주제 · ' + m.theme + (d.t ? ' | ' + d.t : '')));
+        var nodes = [head];
+        d.v.forEach(function (v) {
+          var box = el('article', 'word'), foot = el('div', 'word-foot'), a = el('a', '', '개역개정으로 읽기 ↗');
+          a.href = 'https://www.bskorea.or.kr/bible/korbibReadpage.php?version=GAE&book=' + v[2] + '&chap=' + v[3] + '&sec=' + v[4];
+          a.target = '_blank';
+          a.rel = 'noopener';
+          foot.append(el('b', '', v[0]), a);
+          box.append(el('p', 'word-text', v[1]), foot);
+          nodes.push(box);
+        });
+        var dec = el('div', 'declare');
+        dec.append(el('small', '', '오늘의 선포 · 세 번 외칩니다'), el('p', '', d.d));
+        nodes.push(dec, el('p', 'note', '저작권 이유로 말씀은 개역한글로 보여 드립니다.'));
+        host.replaceChildren.apply(host, nodes);
+        shown = key;
+      }).catch(function () {
+        if (!shown) host.replaceChildren(el('p', 'shout-empty', '말씀을 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.'));
+      });
+    }
+    show();
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) show(); });
+  })();
 </script>
 <script>
   if ('serviceWorker' in navigator) {

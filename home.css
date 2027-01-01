@@ -108,6 +108,9 @@ section{padding:82px 0;scroll-margin-top:16px}
 .about-intro{max-width:1200px;margin-bottom:38px}
 .about-intro>p:not(.kicker){max-width:64ch;color:var(--ink-soft);font-size:14px}
 .about-intro .motto{font-family:"Noto Serif KR",serif;font-size:22px!important;color:var(--ink)!important;margin:20px 0 12px}
+.motto span{display:block}
+.motto-label,.motto-ref{font-family:"Noto Sans KR",sans-serif;font-size:14px;font-weight:500;color:var(--brick)}
+.motto-text{font-size:min(22px,4.7vw);font-weight:600;line-height:1.6;margin:4px 0;white-space:nowrap}
 .pillar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
 .pillar-card{padding:26px 0;border-top:1px solid #b9c9bb}
 .pillar-num{font-size:12px;color:var(--brick);letter-spacing:.08em}

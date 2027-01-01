@@ -98,7 +98,7 @@ section{padding:82px 0;scroll-margin-top:16px}
 .pillar-card{padding:26px 0;border-top:1px solid #b9c9bb}
 .pillar-num{font-size:12px;color:var(--brick);letter-spacing:.08em}
 .pillar-card h3{font-size:17px;font-weight:500;margin:16px 0 12px;line-height:1.65}
-.pillar-card p{font-size:12px;line-height:1.9;color:var(--ink-soft);margin:0}
+.pillar-card p{font-size:12px;line-height:1.9;color:var(--ink-soft);margin:0;word-break:keep-all;text-wrap:pretty}
 .about-transition{text-align:center;font-size:13px;color:var(--ink-soft);margin:40px 0 20px;line-height:1.9}
 .about-closing{text-align:center;font-family:"Noto Serif KR",serif;font-size:22px;color:var(--brick);line-height:1.8;margin:0}
 
@@ -189,6 +189,7 @@ footer{padding:22px 0 30px;color:var(--ink-soft);font-size:11px}
 section{padding:50px 0}
 .pillar-grid{gap:12px 22px}
 .pillar-card h3{font-size:15px}
+@media(max-width:350px){.pillar-card h3{font-size:13px;letter-spacing:-.03em}}
 .pillar-card p{font-size:12px}
 .about-closing{font-size:20px}
 .album-preview{gap:10px;grid-template-columns:repeat(2,1fr)}

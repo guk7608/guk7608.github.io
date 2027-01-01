@@ -175,6 +175,9 @@
   .board-pager button:hover:not(:disabled){border-color:var(--brick); color:var(--brick);}
 
   footer{border-top:1px solid var(--line); padding:28px 0 40px; color:var(--ink-soft); font-size:0.85rem; text-align:center;}
+  /* 뜻이 끊기는 자리에서만 줄바꿈 */
+  body{text-wrap:pretty}
+  .k{display:inline-block}
 </style>
 </head>
 <body>
@@ -247,7 +250,7 @@
 </main>
 
 <footer>
-  <div class="wrap">© <span id="year"></span> 성광감리교회 · 강원특별자치도 삼척시 도계읍 도계우회로2길 48</div>
+  <div class="wrap">© <span id="year"></span> 성광감리교회 · <span class="k">강원특별자치도 삼척시 도계읍 도계우회로2길 48</span></div>
 </footer>
 
 <script src="verses-data.js"></script>

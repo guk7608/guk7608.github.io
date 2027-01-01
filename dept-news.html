@@ -77,6 +77,9 @@
   .dept-arrow{margin-left:auto; color:var(--brick); font-weight:400; flex:none;}
 
   footer{border-top:1px solid var(--line); padding:28px 0 40px; color:var(--ink-soft); font-size:0.85rem; text-align:center;}
+  /* 뜻이 끊기는 자리에서만 줄바꿈 */
+  body{text-wrap:pretty}
+  .k{display:inline-block}
 </style>
 </head>
 <body>
@@ -102,7 +105,7 @@
         <span class="dept-icon" aria-hidden="true">🎵</span>
         <span>
           <strong>엘리사마 찬양단</strong>
-          <small>찬양단 소식과 연습 영상을 나눕니다</small>
+          <small><span class="k">찬양단 소식과</span> <span class="k">연습 영상을 나눕니다</span></small>
         </span>
         <b class="dept-arrow" aria-hidden="true">↗</b>
       </a>
@@ -110,7 +113,7 @@
         <span class="dept-icon" aria-hidden="true">🌱</span>
         <span>
           <strong>마하나님 청년부</strong>
-          <small>청년부 소식과 모임 영상을 나눕니다</small>
+          <small><span class="k">청년부 소식과</span> <span class="k">모임 영상을 나눕니다</span></small>
         </span>
         <b class="dept-arrow" aria-hidden="true">↗</b>
       </a>
@@ -129,7 +132,7 @@
 </main>
 
 <footer>
-  <div class="wrap">© <span id="year"></span> 성광감리교회 · 강원특별자치도 삼척시 도계읍 도계우회로2길 48</div>
+  <div class="wrap">© <span id="year"></span> 성광감리교회 · <span class="k">강원특별자치도 삼척시 도계읍 도계우회로2길 48</span></div>
 </footer>
 
 <script>

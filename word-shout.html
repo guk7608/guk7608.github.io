@@ -76,6 +76,9 @@
   .shout-empty{padding:32px 20px; text-align:center; color:var(--ink-soft); border:1px dashed var(--line); border-radius:8px; font-size:0.95rem;}
 
   footer{border-top:1px solid var(--line); padding:28px 0 40px; color:var(--ink-soft); font-size:0.85rem; text-align:center;}
+  /* 뜻이 끊기는 자리에서만 줄바꿈 */
+  body{text-wrap:pretty}
+  .k{display:inline-block}
 </style>
 </head>
 <body>
@@ -95,7 +98,7 @@
     <div class="page-head">
       <p class="kicker">Proclaiming the Word · 하루 세 말씀</p>
       <h1>말씀 선포</h1>
-      <p>오늘의 세 말씀을 차례로 소리 내어 읽고, 선포문을 세 번 힘 있게 외칩니다.</p>
+      <p><span class="k">오늘의 세 말씀을</span> <span class="k">차례로 소리 내어 읽고,</span> <span class="k">선포문을 세 번 힘 있게 외칩니다.</span></p>
     </div>
 
     <div id="shout-host"></div>
@@ -103,7 +106,7 @@
 </main>
 
 <footer>
-  <div class="wrap">© <span id="year"></span> 성광감리교회 · 강원특별자치도 삼척시 도계읍 도계우회로2길 48</div>
+  <div class="wrap">© <span id="year"></span> 성광감리교회 · <span class="k">강원특별자치도 삼척시 도계읍 도계우회로2길 48</span></div>
 </footer>
 
 <script>

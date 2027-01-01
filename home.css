@@ -240,3 +240,8 @@ section{padding:50px 0}
 /* Visitor counts remain visible directly below the header. */
 .visit-bar{background:var(--surface);border-top:0;border-bottom:1px solid var(--line)}
 .visit-stats{padding-top:10px;padding-bottom:10px}
+
+/* 뜻이 끊기는 자리에서만 줄바꿈 */
+body{text-wrap:pretty}
+h1,h2,h3,.lede{text-wrap:balance}
+.k{display:inline-block}

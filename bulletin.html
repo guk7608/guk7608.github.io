@@ -90,6 +90,9 @@
   .empty{color:var(--ink-soft); text-align:center; padding:40px 0;}
 
   footer{border-top:1px solid var(--line); padding:28px 0 40px; color:var(--ink-soft); font-size:0.85rem; text-align:center;}
+  /* 뜻이 끊기는 자리에서만 줄바꿈 */
+  body{text-wrap:pretty}
+  .k{display:inline-block}
 </style>
 </head>
 <body>
@@ -109,14 +112,14 @@
     <div class="page-head">
       <p class="kicker">Bulletin</p>
       <h1>주보</h1>
-      <p>주일 주보를 PDF로 보실 수 있습니다. 「쉴만한 물가」 말씀노트 해답도 함께 실었습니다. 새 주보는 매 주일 오전 11시에 올라옵니다.</p>
+      <p><span class="k">주일 주보를 PDF로 보실 수 있습니다.</span> <span class="k">「쉴만한 물가」 말씀노트 해답도</span> <span class="k">함께 실었습니다.</span> <span class="k">새 주보는 매 주일 오전 11시에</span> <span class="k">올라옵니다.</span></p>
     </div>
     <div class="list" id="list"></div>
   </div>
 </main>
 
 <footer>
-  <div class="wrap">© <span id="year"></span> 성광감리교회 · 강원특별자치도 삼척시 도계읍 도계우회로2길 48</div>
+  <div class="wrap">© <span id="year"></span> 성광감리교회 · <span class="k">강원특별자치도 삼척시 도계읍 도계우회로2길 48</span></div>
 </footer>
 
 <script src="bulletin-data.js"></script>

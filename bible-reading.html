@@ -186,6 +186,9 @@
   .plan-row .p-listen:hover{text-decoration:underline;}
 
   footer{border-top:1px solid var(--line); padding:28px 0 40px; color:var(--ink-soft); font-size:0.85rem; text-align:center;}
+  /* 뜻이 끊기는 자리에서만 줄바꿈 */
+  body{text-wrap:pretty}
+  .k{display:inline-block}
 </style>
 </head>
 <body>
@@ -205,7 +208,7 @@
     <div class="page-head">
       <p class="kicker">Bible Reading Plan</p>
       <h1>성경통독</h1>
-      <p>성경 66권 전체를 하루 평균 3~4장씩 읽어 1년에 한 번 통독하는 계획표입니다. 매일 새벽 5시에 그날의 본문으로 갱신되며, 대한성서공회 공식 음성(개역개정)으로 바로 들을 수 있습니다.</p>
+      <p><span class="k">성경 66권 전체를</span> <span class="k">하루 평균 3~4장씩 읽어</span> <span class="k">1년에 한 번 통독하는 계획표입니다.</span> <span class="k">매일 새벽 5시에</span> <span class="k">그날의 본문으로 갱신되며,</span> <span class="k">대한성서공회 공식 음성(개역개정)으로</span> <span class="k">바로 들을 수 있습니다.</span></p>
     </div>
 
     <div class="today-card">
@@ -222,7 +225,7 @@
 
     <div class="sync-block">
       <p class="kicker">기기 간 동기화</p>
-      <p class="desc">코드를 만들면 휴대폰·PC 등 다른 기기에서 같은 코드를 입력해 체크 진행률을 이어서 볼 수 있습니다. 로그인은 필요 없습니다.</p>
+      <p class="desc"><span class="k">코드를 만들면</span> <span class="k">휴대폰·PC 등 다른 기기에서</span> <span class="k">같은 코드를 입력해</span> <span class="k">체크 진행률을 이어서 볼 수 있습니다.</span> <span class="k">로그인은 필요 없습니다.</span></p>
       <div class="sync-row" id="sync-no-code">
         <button class="sync-btn" id="sync-create-btn" type="button">동기화 코드 만들기</button>
         <input class="sync-input" id="sync-code-input" type="text" placeholder="코드 입력" maxlength="6">
@@ -241,7 +244,7 @@
 </main>
 
 <footer>
-  <div class="wrap">© <span id="year"></span> 성광감리교회 · 강원특별자치도 삼척시 도계읍 도계우회로2길 48</div>
+  <div class="wrap">© <span id="year"></span> 성광감리교회 · <span class="k">강원특별자치도 삼척시 도계읍 도계우회로2길 48</span></div>
 </footer>
 
 <script src="bible-plan-data.js"></script>

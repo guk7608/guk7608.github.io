@@ -111,21 +111,26 @@ function buildDataFile(entries) {
     + 'var sundayWords = [\n' + lines.join('\n') + '\n];\n';
 }
 
-// 2026-12-23: 2027년 설교부터 설교집\\YYYY년\\주일설교 폴더에 저장한다. 기존 폴더와 연도 폴더를 모두 읽고,
-// 같은 이름의 파일이 양쪽에 있으면 연도 폴더 것을 쓴다.
-function listSermonFiles(re) {
-  const root = path.dirname(SERMON_DIR);
-  const dirs = [SERMON_DIR, ...fs.readdirSync(root).filter(d => /^\d{4}년$/.test(d)).sort()
-    .map(d => path.join(root, d, path.basename(SERMON_DIR))).filter(d => fs.existsSync(d))];
+// 2026-12-23: 2027년 설교부터 설교집의 "YYYY년" 폴더 안에 저장한다.
+// 2027-01-02: 2026년 설교도 설교집의 "2026년" 폴더 안으로 옮겨져, 바로 아래의 옛 폴더가 없어도 연도 폴더를 읽는다.
+// 옛 폴더와 연도 폴더를 모두 읽고, 같은 이름의 파일이 양쪽에 있으면 연도 폴더 것을 쓴다.
+function listSermonDirs(baseDir) {
+  const root = path.dirname(baseDir);
+  if (!fs.existsSync(root)) return [];
+  return [baseDir, ...fs.readdirSync(root).filter(d => /^\d{4}년$/.test(d)).sort()
+    .map(d => path.join(root, d, path.basename(baseDir)))].filter(d => fs.existsSync(d));
+}
+
+function listSermonFiles(re, baseDir = SERMON_DIR) {
   const found = new Map();
-  for (const dir of dirs) {
+  for (const dir of listSermonDirs(baseDir)) {
     for (const f of fs.readdirSync(dir)) if (re.test(f)) found.set(f, path.join(dir, f));
   }
   return [...found];
 }
 
 function main() {
-  if (!fs.existsSync(SERMON_DIR)) {
+  if (listSermonDirs(SERMON_DIR).length === 0) {
     log(`주일설교 폴더를 찾을 수 없음: ${SERMON_DIR} (N드라이브 연결 확인 필요) — 중단`);
     return;
   }

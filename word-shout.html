@@ -148,7 +148,7 @@
           nodes.push(box);
         });
         var dec = el('div', 'declare');
-        dec.append(el('small', '', '오늘의 선포 · 세 번 외칩니다'), el('p', '', d.d));
+        dec.append(el('small', '', '오늘의 선포'), el('p', '', d.d));
         nodes.push(dec, el('p', 'note', '저작권 이유로 말씀은 개역한글로 보여 드립니다.'));
         host.replaceChildren.apply(host, nodes);
         shown = key;

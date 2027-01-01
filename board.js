@@ -1,4 +1,4 @@
-// 게시판 공용 스크립트 (부서 소식: 엘리사마 찬양단 / 마하나님 청년부, 로고스: 맥체인성경공부).
+// 게시판 공용 스크립트 (부서 소식: 엘리사마 찬양단 / 마하나님 청년부, 맥체인성경공부).
 // 로그인 시스템이 없으므로, 부서 비밀번호는 스팸을 줄이기 위한 최소한의 문턱일 뿐
 // 실제 보안이 아니다(이 저장소는 공개 저장소라 이 파일의 비밀번호 값도 누구나 볼 수 있음).
 // Firestore 컬렉션 boardPosts/{dept}/posts 하나에만 공개 read/write를 허용한다
@@ -10,7 +10,7 @@ var BOARD_DEPTS = {
   mccheyne: {
     name: '맥체인성경공부', writePass: '2539', pageTitle: '맥체인성경공부',
     desc: '맥체인 성경읽기표를 따라 함께 읽고 나눈 말씀과 묵상을 기록하는 게시판입니다.',
-    backHref: 'logos.html', backLabel: '← 로고스', passLabel: '모임'
+    passLabel: '모임'
   }
 };
 var BOARD_ADMIN_PASS = 'tjdrhkd5012';

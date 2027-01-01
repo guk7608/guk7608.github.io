@@ -202,6 +202,7 @@ section{padding:50px 0}
 .footer-info>span:nth-child(2),.footer-info>span:nth-child(4){display:none}
 }
 
+@media(max-width:480px){.pillar-grid{grid-template-columns:1fr;gap:0}.pillar-card{padding:22px 0}.pillar-card h3{font-size:16px;margin:10px 0 8px}.pillar-card p{font-size:13px}}
 @media(prefers-color-scheme:dark){:root{--bg:#17221e;--surface:#1e2c25;--surface-2:#1b2922;--ink:#e3eae2;--ink-soft:#a7b6aa;--line:#344a3c;--primary:#2f624b;--brick:#b3cdb5;--pastel-card:#243b2d;color-scheme:dark}
 .hero-photo img{filter:brightness(.85)}
 .pillar-card{border-color:var(--line)}

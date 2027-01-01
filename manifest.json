@@ -1,7 +1,7 @@
 {
   "name": "성광감리교회",
   "short_name": "성광감리교회",
-  "description": "성광감리교회 — 오늘의 말씀, 이주의 말씀, 성경통독, 교회 앨범",
+  "description": "성광감리교회 — 매일묵상, 주일설교, 성경통독, 교회 앨범",
   "start_url": "index.html",
   "scope": ".",
   "display": "standalone",
